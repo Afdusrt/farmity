@@ -1,0 +1,22 @@
+[package]
+name = "farmity2"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+serenity = "0.12.5"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tungstenite = { version = "0.30.0", features = ["native-tls"] }
+#tokio-tungstenite = { version = "0.30", features = ["rustls-tls-native-roots"] }
+ureq = "3.6.0"
+url = "2.5.9"
+uuid = {version = "1.30.0", features = ["v4"] }
+#url = "2.5.9"
+#uuid = "1.30.0"
+
+
+[lib]
+name = "srclib"
+path = "src/srclib/srclib.rs"
