@@ -81,17 +81,22 @@ async fn main() {
 		eprintln!("failed to read config");
 		return
 	}
-	
+	//println!("{config}");
 	let mut token: &str = "";
+	//let mut key: &str = "";
 	
-	config.lines().map(|line| if line.contains("bot_token") { 
-			(_, token) = line.split_once("=").unwrap_or("invalid config")
+	config.lines().for_each(|line| if line.contains("bot_token") {
+			//println!("{line}");
+			(_, token) = line.split_once("=").unwrap_or(("", "invalid config"))
 		});
 	if token == "invalid config" {
 		eprintln!("invalid config");
 		return
 	}
 	
+	token = token.trim();
+	
+	//println!("{key}|{token}");
     let intents = GatewayIntents::GUILD_MESSAGES | GatewayIntents::MESSAGE_CONTENT;
 
     let mut client = Client::builder(token, intents)
