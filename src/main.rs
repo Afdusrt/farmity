@@ -94,7 +94,7 @@ async fn main() {
 	
     let intents = GatewayIntents::GUILD_MESSAGES | GatewayIntents::MESSAGE_CONTENT;
 
-    let mut client = Client::builder("MTQ5MjUxODExMDQ5Mjc1MzkyMA.GTYTxY.BO8rCkPxkz8q8_8wq9orvM3EXro_xXbSQ1bHkg", intents)
+    let mut client = Client::builder(token, intents)
         .event_handler(Handler)
         .await
         .expect("Error creating client");
